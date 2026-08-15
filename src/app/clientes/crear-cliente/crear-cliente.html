@@ -1,0 +1,39 @@
+<section class="editar-contenedor">
+  <h2>Crear Cliente</h2>
+
+  <form [formGroup]="clienteForm" (ngSubmit)="guardar()" class="formulario-producto">
+    <div class="campo">
+      <input type="text" formControlName="cedula" placeholder="Cédula" />
+    </div>
+
+    <div class="campo">
+      <input type="text" formControlName="nombres" placeholder="Nombres" />
+    </div>
+
+    <div class="campo">
+      <input type="text" formControlName="apellidos" placeholder="Apellidos" />
+    </div>
+
+    <div class="campo">
+      <input type="text" formControlName="direccion" placeholder="Dirección" />
+    </div>
+
+    <div class="campo">
+      <input type="text" formControlName="telefono" placeholder="Teléfono" />
+    </div>
+
+    <div class="campo">
+      <input type="email" formControlName="email" placeholder="Email" />
+    </div>
+
+    <div class="campo" style="display: flex; align-items: center; gap: 10px;">
+      <input type="checkbox" formControlName="esConsumidorFinal" id="esConsumidorFinal" style="width: auto;"/>
+      <label for="esConsumidorFinal">Es Consumidor Final</label>
+    </div>
+
+    <div class="acciones-form">
+      <button type="submit" class="btn-aceptar" [disabled]="clienteForm.invalid">Aceptar</button>
+      <a class="btn-cancelar" routerLink="/listarClientes">Cancelar</a>
+    </div>
+  </form>
+</section>

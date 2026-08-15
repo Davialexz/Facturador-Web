@@ -1,0 +1,48 @@
+import { Component, inject, OnInit } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { Cliente, ClientesService } from '../clientes';
+
+@Component({
+  selector: 'app-listarclientes',
+  imports: [MatButtonModule, MatTableModule, RouterLink],
+  templateUrl: './listarclientes.html',
+  styleUrl: './listarclientes.css',
+})
+export class Listarclientes implements OnInit {
+  displayedColumns: string[] = [
+    'clienteId', 'cedula', 'nombres', 'apellidos', 'direccion', 'telefono', 'email', 'esConsumidorFinal', 'acciones'
+  ];
+  dataSource = new MatTableDataSource<Cliente>();
+
+  private servicioClientes = inject(ClientesService);
+  private router = inject(Router);
+
+  ngOnInit(): void {
+    this.servicioClientes.obtenertodoslosClientes().subscribe({
+      next: (respuesta: Cliente[]) => this.dataSource.data = respuesta,
+      error: (error: unknown) => console.error('Error al obtener los clientes:', error),
+    });
+  }
+
+  editarCliente(cliente: Cliente): void {
+    this.router.navigate(['/editarClientes', cliente.clienteId]);
+  }
+
+  eliminarCliente(cliente: Cliente): void {
+    if (!window.confirm(`¿Eliminar al cliente "${cliente.nombres} ${cliente.apellidos}"?`)) return;
+
+    this.servicioClientes.eliminarCliente(cliente.clienteId!).subscribe({
+      next: () => {
+        this.dataSource.data = this.dataSource.data.filter(
+          (item) => item.clienteId !== cliente.clienteId,
+        );
+      },
+      error: (error: unknown) => {
+        console.error('Error al eliminar el cliente:', error);
+        window.alert('No fue posible eliminar el cliente. Inténtalo nuevamente.');
+      },
+    });
+  }
+}
