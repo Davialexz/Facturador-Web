@@ -4,26 +4,32 @@
   <form [formGroup]="clienteForm" (ngSubmit)="guardar()" class="formulario-producto">
     <div class="campo">
       <input type="text" formControlName="cedula" placeholder="Cédula" />
+      <small class="mensaje-error" *ngIf="mostrarError('cedula')">Se requerido llenar todos los campos</small>
     </div>
 
     <div class="campo">
       <input type="text" formControlName="nombres" placeholder="Nombres" />
+      <small class="mensaje-error" *ngIf="mostrarError('nombres')">Se requerido llenar todos los campos</small>
     </div>
 
     <div class="campo">
       <input type="text" formControlName="apellidos" placeholder="Apellidos" />
+      <small class="mensaje-error" *ngIf="mostrarError('apellidos')">Se requerido llenar todos los campos</small>
     </div>
 
     <div class="campo">
       <input type="text" formControlName="direccion" placeholder="Dirección" />
+      <small class="mensaje-error" *ngIf="mostrarError('direccion')">Se requerido llenar todos los campos</small>
     </div>
 
     <div class="campo">
       <input type="text" formControlName="telefono" placeholder="Teléfono" />
+      <small class="mensaje-error" *ngIf="mostrarError('telefono')">Se requerido llenar todos los campos</small>
     </div>
 
     <div class="campo">
       <input type="email" formControlName="email" placeholder="Email" />
+      <small class="mensaje-error" *ngIf="mostrarError('email')">Se requerido llenar todos los campos</small>
     </div>
 
     <div class="campo" style="display: flex; align-items: center; gap: 10px;">
@@ -32,7 +38,7 @@
     </div>
 
     <div class="acciones-form">
-      <button type="submit" class="btn-aceptar" [disabled]="clienteForm.invalid">Aceptar</button>
+      <button type="submit" class="btn-aceptar">Aceptar</button>
       <a class="btn-cancelar" routerLink="/listarClientes">Cancelar</a>
     </div>
   </form>

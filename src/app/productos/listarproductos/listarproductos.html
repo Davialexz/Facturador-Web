@@ -2,6 +2,11 @@
   <h1>Listado de Productos</h1>
   <a matButton="filled" routerLink="/crearProducto" class="crear-producto">Crear Producto</a>
 
+  <mat-form-field appearance="outline" class="filtro-tabla">
+    <mat-label>Buscar producto</mat-label>
+    <input matInput (input)="aplicarFiltro($event)" placeholder="Buscar en cualquier columna" />
+  </mat-form-field>
+
   <div class="tabla-contenedor">
     <table mat-table [dataSource]="dataSource">
       <ng-container matColumnDef="activo">
@@ -56,4 +61,6 @@
       <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
   </div>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons aria-label="Paginación de productos"></mat-paginator>
 </section>

@@ -2,6 +2,11 @@
   <h1>Listado de Clientes</h1>
   <a matButton="filled" routerLink="/crearCliente" class="crear-producto">Crear Cliente</a>
 
+  <mat-form-field appearance="outline" class="filtro-tabla">
+    <mat-label>Buscar cliente</mat-label>
+    <input matInput (input)="aplicarFiltro($event)" placeholder="Buscar en cualquier columna" />
+  </mat-form-field>
+
   <div class="tabla-contenedor">
     <table mat-table [dataSource]="dataSource">
       

@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,11 +7,12 @@ import { ProductosService } from '../productos-service';
 
 @Component({
   selector: 'app-crear-producto',
-  imports: [RouterLink, MatButtonModule, ReactiveFormsModule],
+  imports: [CommonModule, RouterLink, MatButtonModule, ReactiveFormsModule],
   templateUrl: './crear-producto.html',
   styleUrl: './crear-producto.css',
 })
 export class CrearProducto {
+  enviado = false;
   private fb = inject(FormBuilder);
   private servicioProductos = inject(ProductosService);
   private router = inject(Router);
@@ -18,7 +20,7 @@ export class CrearProducto {
   productoForm: FormGroup = this.fb.group({
     codigo: ['', Validators.required],
     nombre: ['', Validators.required],
-    descripcion: [''],
+    descripcion: ['', Validators.required],
     precioUnitario: [0, [Validators.required, Validators.min(0)]],
     cantidad: [0, [Validators.required, Validators.min(0)]],
     activo: [true],
@@ -26,6 +28,8 @@ export class CrearProducto {
   });
 
   guardar(): void {
+    this.enviado = true;
+    this.productoForm.markAllAsTouched();
     if (this.productoForm.invalid) return;
 
     this.servicioProductos.crearProducto(this.productoForm.value).subscribe({
@@ -37,5 +41,9 @@ export class CrearProducto {
         window.alert('Ocurrió un error al guardar el producto.');
       }
     });
+  }
+
+  mostrarError(campo: string): boolean {
+    return this.enviado && this.productoForm.get(campo)?.invalid === true;
   }
 }

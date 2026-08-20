@@ -4,26 +4,31 @@
   <form [formGroup]="productoForm" (ngSubmit)="guardar()" class="formulario-producto">
     <div class="campo">
       <input type="text" formControlName="codigo" placeholder="Código" />
+      <small class="mensaje-error" *ngIf="mostrarError('codigo')">Se requerido llenar todos los campos</small>
     </div>
 
     <div class="campo">
       <input type="text" formControlName="nombre" placeholder="Nombre" />
+      <small class="mensaje-error" *ngIf="mostrarError('nombre')">Se requerido llenar todos los campos</small>
     </div>
 
     <div class="campo">
       <input type="text" formControlName="descripcion" placeholder="Descripción" />
+      <small class="mensaje-error" *ngIf="mostrarError('descripcion')">Se requerido llenar todos los campos</small>
     </div>
 
     <div class="campo">
       <input type="number" formControlName="precioUnitario" placeholder="Precio Unitario" />
+      <small class="mensaje-error" *ngIf="mostrarError('precioUnitario')">Se requerido llenar todos los campos</small>
     </div>
 
     <div class="campo">
       <input type="number" formControlName="cantidad" placeholder="Cantidad" />
+      <small class="mensaje-error" *ngIf="mostrarError('cantidad')">Se requerido llenar todos los campos</small>
     </div>
 
     <div class="acciones-form">
-      <button type="submit" class="btn-aceptar" [disabled]="productoForm.invalid">Aceptar</button>
+      <button type="submit" class="btn-aceptar">Aceptar</button>
       <a class="btn-cancelar" routerLink="/listarProductos">Cancelar</a>
     </div>
   </form>

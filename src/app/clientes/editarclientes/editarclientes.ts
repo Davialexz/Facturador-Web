@@ -1,4 +1,5 @@
 import { Component, Input, inject, OnInit, numberAttribute } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,12 +7,13 @@ import { Cliente, ClientesService } from '../clientes';
 
 @Component({
   selector: 'app-editarclientes',
-  imports: [RouterLink, MatButtonModule, ReactiveFormsModule],
+  imports: [CommonModule, RouterLink, MatButtonModule, ReactiveFormsModule],
   templateUrl: './editarclientes.html',
   styleUrl: './editarclientes.css',
 })
 export class Editarclientes implements OnInit {
   @Input({ transform: numberAttribute }) id!: number;
+  enviado = false;
 
   private fb = inject(FormBuilder);
   private servicioClientes = inject(ClientesService);
@@ -24,8 +26,8 @@ export class Editarclientes implements OnInit {
     cedula: ['', Validators.required],
     nombres: ['', Validators.required],
     apellidos: ['', Validators.required],
-    direccion: [''],
-    telefono: [''],
+    direccion: ['', Validators.required],
+    telefono: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     esConsumidorFinal: [true]
   });
@@ -47,6 +49,8 @@ export class Editarclientes implements OnInit {
   }
 
   guardar(): void {
+    this.enviado = true;
+    this.clienteForm.markAllAsTouched();
     if (this.clienteForm.invalid) return;
 
     const clienteEditado: Cliente = {
@@ -62,5 +66,9 @@ export class Editarclientes implements OnInit {
         console.error('Error al actualizar el cliente:', err);
       }
     });
+  }
+
+  mostrarError(campo: string): boolean {
+    return this.enviado && this.clienteForm.get(campo)?.invalid === true;
   }
 }

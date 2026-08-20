@@ -29,8 +29,21 @@
   box-sizing: border-box;
 }
 
+.campo { position: relative; }
+
 .campo input::placeholder {
   color: #6b7280;
+}
+
+.mensaje-error {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: #dc2626;
+  background: #e5e7eb;
+  font-size: 11px;
+  pointer-events: none;
 }
 
 .acciones-form {

@@ -12,6 +12,17 @@ h1 { margin: 0 0 10px; color: #111827; text-align: center; font-size: 1.35rem; f
   --mat-button-filled-label-text-color: #fff;
 }
 
+.filtro-tabla {
+  display: block;
+  width: min(100%, 440px);
+  margin: 8px 0 14px;
+  --mat-form-field-container-height: 42px;
+  --mat-form-field-container-vertical-padding: 9px;
+}
+
+:host ::ng-deep .filtro-tabla .mat-mdc-text-field-wrapper,
+:host ::ng-deep .filtro-tabla .mat-mdc-form-field-flex { height: 42px; }
+
 .tabla-contenedor { overflow-x: auto; }
 
 table { width: 100%; min-width: 1080px; background: transparent; }

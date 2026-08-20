@@ -1,4 +1,5 @@
 import { Component, Input, inject, OnInit, numberAttribute } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,12 +7,13 @@ import { Producto, ProductosService } from '../productos-service';
 
 @Component({
   selector: 'app-editarproductos',
-  imports: [RouterLink, MatButtonModule, ReactiveFormsModule],
+  imports: [CommonModule, RouterLink, MatButtonModule, ReactiveFormsModule],
   templateUrl: './editarproductos.html',
   styleUrl: './editarproductos.css',
 })
 export class Editarproductos implements OnInit {
   @Input({ transform: numberAttribute }) id!: number;
+  enviado = false;
 
   private fb = inject(FormBuilder);
   private servicioProductos = inject(ProductosService);
@@ -23,7 +25,7 @@ export class Editarproductos implements OnInit {
   productoForm: FormGroup = this.fb.group({
     codigo: ['', Validators.required],
     nombre: ['', Validators.required],
-    descripcion: [''],
+    descripcion: ['', Validators.required],
     precioUnitario: [0, [Validators.required, Validators.min(0)]],
     cantidad: [0, [Validators.required, Validators.min(0)]],
     activo: [true],
@@ -47,6 +49,8 @@ export class Editarproductos implements OnInit {
   }
 
   guardar(): void {
+    this.enviado = true;
+    this.productoForm.markAllAsTouched();
     if (this.productoForm.invalid) return;
 
     const productoEditado: Producto = {
@@ -62,5 +66,9 @@ export class Editarproductos implements OnInit {
         console.error('Error al actualizar el producto:', err);
       }
     });
+  }
+
+  mostrarError(campo: string): boolean {
+    return this.enviado && this.productoForm.get(campo)?.invalid === true;
   }
 }

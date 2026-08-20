@@ -1,12 +1,14 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Cliente, ClientesService } from '../clientes';
 
 @Component({
   selector: 'app-listarclientes',
-  imports: [MatButtonModule, MatTableModule, RouterLink],
+  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, MatTableModule, RouterLink],
   templateUrl: './listarclientes.html',
   styleUrl: './listarclientes.css',
 })
@@ -20,10 +22,18 @@ export class Listarclientes implements OnInit {
   private router = inject(Router);
 
   ngOnInit(): void {
+    this.dataSource.filterPredicate = (cliente, filtro) =>
+      Object.values(cliente).some((valor) => String(valor).toLowerCase().includes(filtro));
+
     this.servicioClientes.obtenertodoslosClientes().subscribe({
       next: (respuesta: Cliente[]) => this.dataSource.data = respuesta,
       error: (error: unknown) => console.error('Error al obtener los clientes:', error),
     });
+  }
+
+  aplicarFiltro(event: Event): void {
+    const valor = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    this.dataSource.filter = valor;
   }
 
   editarCliente(cliente: Cliente): void {
